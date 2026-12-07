@@ -45,18 +45,3 @@ La gestion des pipelines (ex: `cmd1 | cmd2 | cmd3`) et des redirections (`<`, `>
 * **Signaux :** Comportement fidèle à Bash en mode interactif et lors de l'exécution de processus enfants (`Ctrl-C`, `Ctrl-D`, `Ctrl-\`).
 
 ---
-
-## 🏗️ Architecture du projet
-
-```text
-minishell/
-├── includes/       # Fichiers d'en-tête (.h) et structures de données (AST / listes chaînées)
-├── libft/          # Bibliothèque C personnelle
-├── srcs/
-│   ├── lexer/      # Découpage de l'entrée utilisateur en tokens
-│   ├── parser/     # Analyse syntaxique et construction des commandes
-│   ├── expander/   # Gestion des variables d'environnement et des quotes
-│   ├── builtins/   # Implémentation des commandes internes
-│   ├── exec/       # Gestion des forks, pipes, redirections et execve
-│   └── signals/    # Configuration des gestionnaires de signaux (sigaction)
-└── Makefile        # Compilation du projet
